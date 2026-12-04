@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>Nova AI — Video Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111827;--line:#263248;--muted:#9aa8bf;--accent:#8b7cff;--cyan:#52d6d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#25305c 0,transparent 48%),var(--bg);color:#f5f7ff;font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{padding:22px max(18px,calc((100% - 1050px)/2));border-bottom:1px solid #263248;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:20px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--cyan)}.tag{font-size:12px;color:#c4c9ff;border:1px solid #4b4a86;border-radius:99px;padding:6px 10px}
+main{max-width:1050px;margin:30px auto;padding:0 18px}.hero{text-align:center;margin:35px 0}.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 10px}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.panel{background:linear-gradient(145deg,#151e30,#101625);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 16px 50px #0003}
+h2{font-size:17px;margin:0 0 16px}label{display:block;color:#c5cde0;font-size:13px;margin:15px 0 8px}
+textarea,select,input{width:100%;background:#0b1220;border:1px solid #344158;color:#fff;border-radius:11px;padding:12px;font:inherit}
+textarea{min-height:130px;resize:vertical}.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{border:1px solid #39455e;background:#111a2b;color:#cbd4e7;border-radius:10px;padding:9px 13px;cursor:pointer}.tab.active{background:#292451;border-color:#887cff;color:white}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.upload{border:1px dashed #52617e;border-radius:12px;padding:18px;text-align:center;color:var(--muted);cursor:pointer}.upload input{display:none}.preview{max-width:100%;max-height:180px;border-radius:10px;margin-top:10px}
+button.primary{width:100%;margin-top:18px;border:0;border-radius:12px;padding:14px;background:linear-gradient(90deg,#7868ef,#4f9ce8);color:white;font-size:16px;font-weight:750;cursor:pointer}
+.note{color:var(--muted);font-size:12px;line-height:1.6}.previewbox{min-height:260px;border:1px dashed #3c4a64;border-radius:14px;display:grid;place-items:center;text-align:center;padding:18px;color:var(--muted);background:linear-gradient(145deg,#0d1422,#121b2c)}
+.status{display:inline-block;color:#f4d58a;background:#47391c;border-radius:99px;padding:5px 9px;font-size:11px;margin-bottom:12px}
+footer{text-align:center;color:#73819b;font-size:12px;padding:30px 10px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{margin:25px 0}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ NOVA <span>AI</span></div><div class="tag">VIDEO STUDIO · BETA</div></header>
+<main>
+<section class="hero"><h1>তোমার কল্পনা, তোমার ভিডিও</h1><p>একটি Prompt লিখে AI ভিডিও তৈরির যাত্রা শুরু করো</p></section>
+<div class="layout">
+<section class="panel">
+<h2>নতুন ভিডিও তৈরি</h2>
+<div class="tabs"><button class="tab active" id="textTab">Text to Video</button><button class="tab" id="imageTab">Image to Video</button></div>
+<label for="prompt">তোমার ভিডিওর বর্ণনা (Prompt)</label>
+<textarea id="prompt" placeholder="উদাহরণ: অতি বাস্তবসম্মত ম্যাক্রো দৃশ্যে একটি রঙিন প্রজাপতি সতেজ সবুজ পাতার ওপর বসে ধীরে ধীরে ডানা মেলছে..."></textarea>
+<div id="uploadArea" hidden>
+<label>Reference Image</label><label class="upload">ছবি নির্বাচন করতে এখানে চাপ দাও<input id="imageInput" type="file" accept="image/*"></label>
+<img id="imagePreview" class="preview" hidden alt="নির্বাচিত ছবির প্রিভিউ">
+</div>
+<div class="row">
+<div><label for="duration">ভিডিওর দৈর্ঘ্য</label><select id="duration"><option>5 seconds</option><option selected>10 seconds</option></select></div>
+<div><label for="ratio">Aspect Ratio</label><select id="ratio"><option>16:9 Landscape</option><option>9:16 Portrait</option><option>1:1 Square</option></select></div>
+</div>
+<button class="primary" id="generate">AI Engine সংযুক্তির অপেক্ষায়</button>
+<p class="note">এটি প্রথম UI প্রোটোটাইপ। এখনো কোনো ভিডিও তৈরি হচ্ছে না; পরের ধাপে নিরাপদ AI Engine সংযুক্ত করা হবে।</p>
+</section>
+<aside class="panel">
+<h2>ভিডিও প্রিভিউ</h2>
+<div class="previewbox"><div><div style="font-size:42px">▶</div><strong>তোমার ভিডিও এখানে দেখা যাবে</strong><p class="note">AI Engine যুক্ত হলে জেনারেট করা ভিডিও এখানে দেখাবে।</p></div></div>
+<h2 style="margin-top:20px">পরবর্তী ফিচার</h2>
+<p class="note">• বাংলা Prompt Assistant<br>• Cinematic ও Realistic Style<br>• ভিডিও ডাউনলোড<br>• তৈরি ভিডিওর গ্যালারি</p>
+</aside>
+</div>
+</main>
+<footer>Nova AI Video Studio · Prototype 0.1 · Built for web and Android PWA</footer>
+<script>
+const textTab=document.getElementById('textTab'),imageTab=document.getElementById('imageTab'),uploadArea=document.getElementById('uploadArea');
+function mode(image){textTab.classList.toggle('active',!image);imageTab.classList.toggle('active',image);uploadArea.hidden=!image}
+textTab.onclick=()=>mode(false);imageTab.onclick=()=>mode(true);
+document.getElementById('imageInput').addEventListener('change',e=>{const f=e.target.files[0];if(f){const img=document.getElementById('imagePreview');img.src=URL.createObjectURL(f);img.hidden=false}});
+document.getElementById('generate').onclick=()=>alert('এটি UI প্রোটোটাইপ। AI ভিডিও ইঞ্জিন পরবর্তী ধাপে সংযুক্ত করা হবে।');
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
